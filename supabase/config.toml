@@ -1,1 +1,4 @@
-project_id = "mfmwfbvpbcrhebctoyib"
+project_id = "liquid-learn-ai"
+
+[functions.generate-course]
+verify_jwt = true

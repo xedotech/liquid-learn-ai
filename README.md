@@ -1,73 +1,80 @@
-# Welcome to your Lovable project
+# LiquidLearn AI
 
-## Project info
+AI-powered adaptive learning platform that transforms notes, documents, and topics into interactive, gamified micro-courses backed by Supabase and Gemini.
 
-**URL**: https://lovable.dev/projects/a749c1b4-af2f-4d95-aaf0-366e936777d1
+## Features
 
-## How can I edit this code?
+- **AI Course Generation**: Converts text, file uploads, URLs, or topics into structured multi-lesson courses with quizzes and explanations (`supabase/functions/generate-course`).
+- **Gamified Progression**: Tracks XP, streaks, levels, BCD reward points, and weekly/all-time leaderboards.
+- **Row-Level Security**: PostgreSQL migrations enforce user-scoped progress, course ownership, and profile isolation.
+- **Hardened Edge Function**:
+  - Explicit origin allowlist (`ALLOWED_ORIGIN` / `ALLOWED_ORIGINS`) with `Vary: Origin` and fail-closed `OPTIONS` / cross-origin handling.
+  - Mandatory Bearer JWT verification via `supabase.auth.getUser(token)`.
+  - Strict input validation and bounded limits on content length, difficulty (`1-5`), and module count (`1-10`).
 
-There are several ways of editing your application.
+## Tech Stack
 
-**Use Lovable**
+- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, TanStack Query
+- **Backend / Auth / DB**: Supabase (Auth, PostgreSQL with RLS, Edge Functions)
+- **AI**: Google Gemini API (`GEMINI_API_KEY`)
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/a749c1b4-af2f-4d95-aaf0-366e936777d1) and start prompting.
+## Getting Started
 
-Changes made via Lovable will be committed automatically to this repo.
+### 1. Install Dependencies
 
-**Use your preferred IDE**
+```bash
+npm install
+```
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### 2. Configure Environment Variables
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Copy `.env.example` to `.env.local` and supply your Supabase project credentials:
 
-Follow these steps:
+```bash
+cp .env.example .env.local
+```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+Required frontend variables:
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
 
-# Step 3: Install the necessary dependencies.
-npm i
+Required Supabase Edge Function secrets:
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY`
+- `GEMINI_API_KEY`
+- `ALLOWED_ORIGIN` (comma-separated explicit origins, e.g. `https://app.example.com`)
+
+### 3. Run Locally
+
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### 4. Verify Typecheck, Tests, and Build
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+npx tsc --noEmit
+npm test
+npm run build
+```
 
-**Use GitHub Codespaces**
+## Project Structure
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```text
+src/
+  components/       # Auth views, navigation, and shadcn/ui primitives
+  integrations/     # Environment-driven Supabase client & database types
+  pages/            # Landing, dashboard, course creation, quiz runner, leaderboard
+supabase/
+  functions/
+    generate-course/  # Hardened Edge Function + pure validation/CORS helpers
+  migrations/       # PostgreSQL schema and RLS policies
+tests/
+  generate-course.test.ts  # Unit tests for CORS, auth extraction, and validation
+```
 
-## What technologies are used for this project?
+## License
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/a749c1b4-af2f-4d95-aaf0-366e936777d1) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+MIT — see [LICENSE](./LICENSE).
